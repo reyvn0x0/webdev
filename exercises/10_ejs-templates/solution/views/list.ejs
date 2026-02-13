@@ -1,0 +1,15 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <h1>Früchte</h1>
+    <ul>
+      <% fruits.forEach( o => { %>
+      <li>
+        <a href="/fruits/<%= o.id %>"><%= o.name %></a>
+      </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>

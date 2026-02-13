@@ -1,0 +1,31 @@
+<table>
+  <tr>
+    <th align="left">Name</th>
+    <th align="left">Straße</th>
+    <th align="left">Nummer</th>
+    <th align="left">Küche</th>
+    <th align="left">Stadtteil</th>
+    <th align="left">Score</th>
+    <th align="left">Grade</th>
+    <th></th>
+  </tr>
+  
+<% for (const elem of restaurants) { %>
+  <% if (elem._id == editId) { %>
+    <!-- TODO: Show data as input-fields instead of text for this restaurant -->
+  <% } else { %>
+  <tr>
+    <td><%= elem.name %></td>
+    <td><%= elem.street %></td>
+    <td><%= elem.building %></td>
+    <td><%= elem.cuisine %></td>
+    <td><%= elem.borough %></td>
+    <td><%= parseFloat(elem.avg_score).toFixed(2) %></td>
+    <td><%= elem.last_grade %></td>
+    <td>
+      <!-- TODO: We need a button here -->
+    </td>
+  </tr>
+  <% } %>
+<% } %>
+</table>

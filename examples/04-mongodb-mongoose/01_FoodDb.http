@@ -1,0 +1,89 @@
+@host = http://localhost:3000
+
+###
+
+POST {{host}}/example-create-collection-fruits HTTP/1.1
+
+###
+
+POST {{host}}/example-drop-db-food HTTP/1.1
+
+###
+
+POST {{host}}/example-drop-collection-fruits HTTP/1.1
+
+###
+
+POST {{host}}/example-create/fruits HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Aprikose",
+    "color": "gelb, rot"
+}
+
+###
+
+GET {{host}}/example-find-one/fruits/Apfel HTTP/1.1
+
+###
+
+GET {{host}}/example-find-regex/fruits/Ap HTTP/1.1
+
+###
+
+POST {{host}}/example-insert-many/fruits HTTP/1.1
+Content-Type: application/json
+
+{
+    "fruits": [
+        {
+            "name": "Apfel",
+            "color": "gelb,rot"
+        },
+        {
+            "name": "Birne",
+            "color": "gelb,grün"
+        },
+        {
+            "name": "Kiwi",
+            "color": "grün"
+        },
+        {
+            "name": "Banane",
+            "color": "gelb"
+        },
+        {
+            "name": "Pfirsich",
+            "color": "gelb,rot"
+        },
+        {
+            "name": "Aprikose",
+            "color": "orange,rot"
+        },
+        {
+            "name": "Mango",
+            "color": "gelb,orange"
+        },
+        {
+            "name": "Wassermelone",
+            "color": "rot"
+        },
+        {
+            "name": "Honigmelone",
+            "color": "gelb,grün"
+        }
+    ]
+}
+
+###
+
+GET {{host}}/example-list/fruits HTTP/1.1
+
+###
+
+DELETE {{host}}/example-delete/fruits/Apfel HTTP/1.1
+
+###
+
+DELETE {{host}}/example-delete-regex/fruits/Apfel HTTP/1.1

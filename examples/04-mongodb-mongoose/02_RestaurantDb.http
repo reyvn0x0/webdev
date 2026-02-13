@@ -1,0 +1,83 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/collections HTTP/1.1
+
+###
+
+GET {{host}}/example-find-one/restaurants?borough=Brooklyn&cuisine=Asian HTTP/1.1
+
+###
+
+GET {{host}}/example-find-by-name/restaurants/Chance HTTP/1.1
+
+###
+
+GET {{host}}/example-find-by-name-regex/restaurants/Brat HTTP/1.1
+
+###
+
+GET {{host}}/example-list/restaurants?borough=Brooklyn&cuisine=Chinese HTTP/1.1
+
+###
+
+GET {{host}}/example-zip/restaurants?cuisine=Asian&zip=11209 HTTP/1.1
+
+###
+
+GET {{host}}/example-zip-range/restaurants?cuisine=Asian&zipMin=11209&zipMax=11220 HTTP/1.1
+
+###
+
+GET {{host}}/example-zip-or-cuisine/restaurants?cuisine=Asian&zip=11209 HTTP/1.1
+
+###
+
+GET {{host}}/example-fields/restaurants?borough=Brooklyn&cuisine=German HTTP/1.1
+
+###
+
+GET {{host}}/example-sort/restaurants?borough=Brooklyn&cuisine=German HTTP/1.1
+
+###
+
+GET {{host}}/example-avg-score/restaurants?borough=Brooklyn&cuisine=German HTTP/1.1
+
+###
+
+GET {{host}}/example-group/restaurants?borough=Brooklyn&cuisine=German HTTP/1.1
+
+###
+
+PATCH {{host}}/example-update-cuisine/restaurants/Chance HTTP/1.1
+Content-Type: application/json
+
+{
+    "cuisine": "Asian"
+}
+
+###
+
+PATCH {{host}}/example-update-name/restaurants/Chance HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Chance"
+}
+
+###
+
+POST {{host}}/example-push-grade-score/restaurants/Chance HTTP/1.1
+Content-Type: application/json
+
+{
+    "grade": "A",
+    "score": "5"
+}
+
+###
+
+DELETE {{host}}/example-pop-grade-score/restaurants/Chance HTTP/1.1
+Content-Type: application/json
+

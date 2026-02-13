@@ -1,0 +1,22 @@
+<table>
+  <tr>
+    <th align="left">Name</th>
+    <th align="left">Straße</th>
+    <th align="left">Nummer</th>
+    <th align="left">Küche</th>
+    <th align="left">Stadtteil</th>
+    <th align="left">Score</th>
+    <th align="left">Grade</th>
+  </tr>
+  <% for (const restaurant of restaurants) { %>
+  <tr>
+    <td><%=restaurant.name%></td>
+    <td><%=restaurant.street%></td>
+    <td><%=restaurant.building%></td>
+    <td><%=restaurant.cuisine%></td>
+    <td><%=restaurant.borough%></td>
+    <td><%=restaurant.avg_score ? parseFloat(restaurant.avg_score).toFixed(2) : ''%></td>
+    <td><%=restaurant.last_grade%></td>
+  </tr>
+  <% } %>
+</table>

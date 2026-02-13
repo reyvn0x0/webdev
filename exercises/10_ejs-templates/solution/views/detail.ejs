@@ -1,0 +1,31 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <a href="/fruits">Zurück zu allen Früchten</a>
+
+    <h1><%= fruit.name %></h1>
+
+    <table>
+      <thead>
+        <th>Feld</th>
+        <th>Wert</th>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ID</td>
+          <td><%= fruit.id %></td>
+        </tr>
+        <tr>
+          <td>Name</td>
+          <td><%= fruit.name %></td>
+        </tr>
+        <tr>
+          <td>Farbe</td>
+          <td><%= fruit.color %></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

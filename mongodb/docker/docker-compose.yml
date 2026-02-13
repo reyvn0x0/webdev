@@ -1,0 +1,11 @@
+version: "3"
+
+services:
+  mongodb:
+    image: mongo
+    container_name: webdev-mongodb
+    volumes:
+      - ./../data:/data/db
+      - ./../datasets:/usr/datasets
+    ports:
+      - 27017:27017

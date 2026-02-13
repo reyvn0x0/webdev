@@ -1,0 +1,45 @@
+@host = http://localhost:3000
+
+###
+//1
+GET {{host}}/create
+
+###
+//2
+POST {{host}}/insertDATA
+
+###
+//3
+POST {{host}}/oneFruit
+Content-Type: application/json
+
+{
+    "name": "Kirsche",
+    "color": "rot"
+}
+
+###
+//4
+GET {{host}}/fruits
+
+###
+//5
+GET {{host}}/oneFruit/Kirsche
+
+###
+//6
+PUT {{host}}/oneFruit/Apfel
+Content-Type: application/json
+
+{
+    "name": "Apfel",
+    "color": "braun"
+}
+
+###
+//7
+DELETE {{host}}/oneFruit/Kirsche
+
+###
+//8
+GET {{host}}/dropCollection

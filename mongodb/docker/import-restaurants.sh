@@ -1,0 +1,1 @@
+docker exec webdev-mongodb mongoimport -d test -c restaurants --file /usr/datasets/restaurants.json

@@ -1,0 +1,44 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/characters
+
+###
+
+POST {{host}}/characters
+Content-Type: application/json
+
+{ "name": "Robert Ford", "show": "Westworld" }
+
+###
+
+GET {{host}}/characters/11
+
+###
+
+PUT {{host}}/characters/11
+Content-Type: application/json
+
+{ "name": "Motoko Kusanagi", "show": "Ghost in the Shell" }
+
+###
+
+PATCH {{host}}/characters/11
+Content-Type: application/json
+
+{ "name": "Batou" }
+
+###
+
+DELETE {{host}}/characters/11
+
+###
+
+# Test für Error-Handler für nicht gefundene Routen
+GET {{host}}/should-not-exist
+
+###
+
+# Test für Exception Error-Handler
+GET {{host}}/error

@@ -1,0 +1,16 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/fruits HTTP/1.1
+
+###
+
+GET {{host}}/get-fruit?id=2 HTTP/1.1
+
+###
+
+POST {{host}}/create-fruit HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+name=Kiwi&color=green

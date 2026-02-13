@@ -1,0 +1,20 @@
+@host = http://localhost:3000
+
+###
+GET {{host}}/fruits/123
+###
+GET {{host}}/vegetables/123/about
+###
+GET {{host}}/vegetables/about
+###
+GET {{host}}/vegetables/foo/bar
+###
+GET {{host}}/vegetables
+###
+GET {{host}}/x
+###
+GET {{host}}/zxy
+###
+GET {{host}}/butterfly
+###
+GET {{host}}/fly123

@@ -1,0 +1,49 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/fruits HTTP/1.1
+
+###
+
+POST {{host}}/fruits HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Melone",
+    "color": "grün"
+}
+###
+
+POST {{host}}/fruits HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+name=Zitrone&color=gelb
+###
+
+GET {{host}}/fruits/1 HTTP/1.1
+
+###
+
+PUT {{host}}/fruits/1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Fauler Apfel",
+    "color": "braun"
+}
+
+###
+
+PATCH {{host}}/fruits/4 HTTP/1.1
+Content-Type: application/json
+
+{
+    "color": "grünlich, braun, ...",
+    "gewicht": "350 g"
+}
+
+###
+
+DELETE {{host}}/fruits/3 HTTP/1.1
+

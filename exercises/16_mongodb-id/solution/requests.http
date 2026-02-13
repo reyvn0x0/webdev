@@ -1,0 +1,19 @@
+@host = http://localhost:3000
+
+###
+//_id = 620954e3db0cf2babdc2c0c2 ersetzen mit der gewünschten ID
+GET {{host}}/fruit/620954e3db0cf2babdc2c0c2
+
+###
+
+PUT {{host}}/fruit/620954e3db0cf2babdc2c0c2
+Content-Type: application/json
+
+{
+    "name": "Kiwi",
+    "color": "grün"
+}
+
+###
+
+Delete {{host}}/fruit/620954e3db0cf2babdc2c0c2

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" />
+  <style>
+    body {
+      margin-left: 20px;
+      background-color: rgb(240, 240, 240);
+    }
+  </style>
+  <body>
+    <h1>Restaurants</h1>
+
+    <table>
+      <tr>
+        <td>Küche:</td>
+        <td><input type="text" size="30" id="cuisine" /></td>
+      </tr>
+      <tr>
+        <td>Stadtteil:</td>
+        <td><input type="text" size="30" id="borough" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><input type="button" value="Suchen" id="btn" /></td>
+      </tr>
+    </table>
+    <br />
+
+    <h2>Ergebnisse</h2>
+    <div id="hits"></div>
+
+    <script>
+      document.getElementById('btn').addEventListener('click', async () => {
+        const borough = document.getElementById('borough').value;
+        const cuisine = document.getElementById('cuisine').value;
+        const queryParams = `borough=${borough}&cuisine=${cuisine}`;
+        const url = '/restaurants?' + queryParams;
+
+        try {
+          document.getElementById('btn').disabled = true;
+          document.getElementById('hits').innerHTML = `Lädt...`;
+
+          const response = await fetch(url, { method: 'GET' });
+          const table = await response.text();
+
+          document.getElementById('hits').innerHTML = table;
+        } catch (err) {
+          console.error(err);
+          document.getElementById(
+            'hits'
+          ).innerHTML = `Ein Fehler ist aufgetreten.`;
+        } finally {
+          document.getElementById('btn').disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

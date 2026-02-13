@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" />
+    <style>
+      body { margin-left: 20px; background-color: rgb(240, 240, 240); }
+      #msg { color: rgb(40, 200, 40); font-weight: bold; }
+    </style>
+    <script>
+      async function read() {
+        const borough = document.getElementById('borough').value;
+        const cuisine = document.getElementById('cuisine').value;
+        const params = new URLSearchParams({ borough, cuisine });
+        const url = '/restaurants?' + params;
+        
+        const response = await fetch(url, { method: 'GET' });
+        const table = await response.text();
+        
+        document.getElementById('hits').innerHTML = table;
+      }
+      
+      async function edit(editId) {
+        const borough = document.getElementById('borough').value;
+        const cuisine = document.getElementById('cuisine').value;
+        const params = new URLSearchParams({ borough, cuisine, editId });
+        const url = '/restaurants?' + params;
+        
+        const response = await fetch(url, { method: 'GET' });
+        const table = await response.text();
+        
+        document.getElementById('hits').innerHTML = table;
+      }
+      
+      async function save(id) {
+        const url = '/restaurants/' + id;
+        
+        const body = {
+          name: document.querySelector('input[name=name]').value,
+          street: document.querySelector('input[name=street]').value,
+          building: document.querySelector('input[name=building]').value,
+          cuisine: document.querySelector('input[name=cuisine]').value,
+          borough: document.querySelector('input[name=borough]').value,
+        };
+        
+        const response = await fetch(url, {
+          headers: { 'Content-Type': 'application/json' },
+          method: 'PATCH',
+          body: JSON.stringify(body),
+        });
+        const msg = await response.text();
+        document.getElementById('msg').textContent = msg;
+        read();
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Coding session (restaurants frontend)</h1>
+    <table>
+      <tr>
+        <td>Küche:</td>
+        <td><input type="text" size="30" id="cuisine" value="German"></td>
+      </tr>
+      <tr>
+        <td>Stadtteil:</td>
+        <td><input type="text" size="30" id="borough" value="Brooklyn"></td>
+      </tr>
+      <tr>
+        <td><input type="button" value="suchen" onclick="read()"></td>
+        <td><p id="msg"></p></td>
+      </tr>
+    </table>
+    <div id="hits"></div>
+  </body>
+</html>

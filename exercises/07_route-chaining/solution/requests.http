@@ -1,0 +1,30 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/fruits
+
+###
+
+POST {{host}}/fruits
+Content-Type: application/json
+
+{ "name": "Shrivelfruit", "color": "orange" }
+
+###
+
+PUT {{host}}/fruits/4
+Content-Type: application/json
+
+{ "name": "Shrivelfruit Mk2" }
+
+###
+
+PATCH {{host}}/fruits/4
+Content-Type: application/json
+
+{ "color": "red" }
+
+###
+
+DELETE {{host}}/fruits/4

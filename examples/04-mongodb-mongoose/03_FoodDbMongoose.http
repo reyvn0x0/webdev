@@ -1,0 +1,39 @@
+@host = http://localhost:3000
+
+###
+
+POST {{host}}/initialize-db HTTP/1.1
+
+###
+
+GET {{host}}/example-list/fruits HTTP/1.1
+
+###
+
+GET {{host}}/example-image/fruits/Apfel HTTP/1.1
+
+###
+
+GET {{host}}/example-find-one/fruits/Apfel HTTP/1.1
+
+###
+
+GET {{host}}/example-color/fruits?color=rot HTTP/1.1
+
+###
+
+POST {{host}}/example-create/fruits HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Apfel",
+    "color": "rot"
+}
+
+###
+
+DELETE {{host}}/example-delete-many/fruits/Apfel HTTP/1.1
+
+###
+
+GET {{host}}/example-group-by-color/fruits/rot HTTP/1.1

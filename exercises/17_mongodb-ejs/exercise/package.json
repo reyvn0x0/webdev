@@ -1,0 +1,21 @@
+{
+  "name": "express-mongodb-restaurants",
+  "version": "1.0.0",
+  "description": "Express MongoDB with restaurants search",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "nodemon": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.5",
+    "express": "^4.17.1",
+    "mongodb": "^3.6.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.5"
+  }
+}

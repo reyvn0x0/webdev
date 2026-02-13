@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" />
+  <style>
+    body {
+      margin-left: 20px;
+      background-color: rgb(240, 240, 240);
+    }
+    #message {
+      color: rgb(240, 0, 0);
+    }
+  </style>
+  <body>
+    <h1>Restaurants</h1>
+
+    <p id="message"></p>
+
+    <table>
+      <tr>
+        <td>Küche:</td>
+        <td><input type="text" size="30" id="cuisine" /></td>
+      </tr>
+      <tr>
+        <td>Stadtteil:</td>
+        <td><input type="text" size="30" id="borough" /></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>
+          <input
+            type="button"
+            value="Suchen"
+            id="search-btn"
+            onclick="read()"
+          />
+        </td>
+      </tr>
+    </table>
+    <br />
+
+    <h2>Ergebnisse</h2>
+    <div id="hits"></div>
+
+    <script>
+      function updateMessage(message) {
+        document.getElementById('message').textContent = message;
+        document.getElementById('message').style.display = message
+          ? 'block'
+          : 'none';
+      }
+
+      async function read(editId) {
+        const params = {
+          borough: document.getElementById('borough').value,
+          cuisine: document.getElementById('cuisine').value,
+          ...(editId ? { editId } : {}),
+        };
+
+        const url = `/restaurants?${new URLSearchParams(params)}`;
+
+        try {
+          document.getElementById('search-btn').disabled = true;
+          document.getElementById('hits').innerHTML = `Lädt...`;
+
+          const response = await fetch(url, { method: 'GET' });
+          const table = await response.text();
+
+          document.getElementById('hits').innerHTML = table;
+        } catch (err) {
+          console.error(err);
+          updateMessage(`Ein Fehler ist aufgetreten: ${err.message}`);
+        } finally {
+          document.getElementById('search-btn').disabled = false;
+        }
+      }
+
+      async function edit(id) {
+        await read(id);
+      }
+
+      async function save(id) {
+        const url = `/restaurants/${id}`;
+
+        const body = {
+          name: document.getElementById('name').value,
+          street: document.getElementById('street').value,
+          building: document.getElementById('building').value,
+          cuisine: document.getElementById('cuisine').value,
+          borough: document.getElementById('borough').value,
+        };
+
+        try {
+          const response = await fetch(url, {
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            method: 'PATCH',
+            body: JSON.stringify(body),
+          });
+
+          await read();
+          updateMessage(`Datensatz mit der ID ${id} wurde geändert.`);
+        } catch (err) {
+          console.error(err);
+          document.getElementById('message').innerHTML = err.message;
+        }
+      }
+    </script>
+  </body>
+</html>

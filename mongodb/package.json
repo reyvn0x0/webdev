@@ -1,0 +1,14 @@
+{
+  "name": "web-development-backend-mongodb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "import": "node import-restaurants.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^3.6.4"
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" />
+  <style>
+    body {
+      margin-left: 20px;
+      background-color: rgb(240, 240, 240);
+    }
+    #response {
+      display: none;
+    }
+  </style>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script>
+    function send() {
+      const socket = io.connect('http://localhost:3000');
+      //const socket = io.connect('http://localhost:3000/chat');
+
+      socket.on('connect', () => {
+        console.log('Connected to remote socket ... ' + 'my id: ' + socket.id);
+        socket.emit("greeting", "Hallo von " + 'id: ' + socket.id)
+      });
+
+      socket.on('greeting', (data) => {
+        document.getElementById('response').style.display = 'block';
+        document.querySelector(
+          '#response h3'
+        ).innerHTML = `Response from Server (${new Date().toISOString()})`;
+        document.querySelector('#response p').textContent = data;
+        console.log(`Received message => ${data}`);
+      });
+    }
+  </script>
+
+  <body>
+    <h2>Socket.IO in browser</h2>
+    <button onclick="send()">Send Hello</button>
+    <div id="response">
+      <h3>Response from Server:</h3>
+      <p></p>
+    </div>
+  </body>
+</html>

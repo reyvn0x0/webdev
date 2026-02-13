@@ -1,0 +1,42 @@
+<table>
+  <tr>
+    <th align="left">Name</th>
+    <th align="left">Straße</th>
+    <th align="left">Nummer</th>
+    <th align="left">Küche</th>
+    <th align="left">Stadtteil</th>
+    <th align="left">Score</th>
+    <th align="left">Grade</th>
+  </tr>
+  
+<% for (const elem of restaurants) { %>
+  <% if (elem._id == editId) { %>
+  <tr>
+    <td><input type="text" name="name" value="<%= elem.name %>"></td>
+    <td><input type="text" name="street" value="<%= elem.street %>"></td>
+    <td><input type="text" name="building" value="<%= elem.building %>"></td>
+    <td><input type="text" name="cuisine" value="<%= elem.cuisine %>"></td>
+    <td><input type="text" name="borough" value="<%= elem.borough %>"></td>
+    <td><%= parseFloat(elem.avg_score).toFixed(2) %></td>
+    <td><%= elem.last_grade %></td>
+    <td>
+      <button onclick="save('<%= elem._id %>')">save</button>
+      <button onclick="read()">cancel</button>
+    </td>
+  </tr>
+  <% } else { %>
+  <tr>
+    <td><%= elem.name %></td>
+    <td><%= elem.street %></td>
+    <td><%= elem.building %></td>
+    <td><%= elem.cuisine %></td>
+    <td><%= elem.borough %></td>
+    <td><%= parseFloat(elem.avg_score).toFixed(2) %></td>
+    <td><%= elem.last_grade %></td>
+    <td>
+      <button onclick="edit('<%= elem._id %>')">edit</button>
+    </td>
+  </tr>
+  <% } %>
+<% } %>
+</table>

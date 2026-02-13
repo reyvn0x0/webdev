@@ -1,0 +1,28 @@
+@host = http://localhost:3000
+
+###
+
+POST {{host}}/reset
+
+###
+
+# @name products
+GET {{host}}/products
+
+###
+
+POST {{host}}/products/{{products.response.body.$.[0]._id}}/ratings
+Content-Type: application/json
+
+{ "value": 17 }
+
+###
+
+POST {{host}}/products/{{products.response.body.$.[0]._id}}/ratings
+Content-Type: application/json
+
+{ "value": 99 }
+
+###
+
+GET {{host}}/categories

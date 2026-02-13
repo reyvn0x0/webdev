@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <!-- <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" /> -->
+  <style>
+    body {
+      margin-left: 20px;
+      background-color: rgb(240, 240, 240);
+    }
+    #response {
+      display: none;
+    }
+  </style>
+
+  <script>
+    function send() {
+      let name = document.querySelector('#name').value;
+      
+      const socket = new WebSocket('ws://localhost:3000');
+
+      socket.onopen = function () {
+        socket.send(name);
+      };
+
+      socket.onmessage = function (message) {
+        document.getElementById('response').style.display = 'block';
+        document.querySelector('#response h5').textContent = `Response from Server (${new Date().toISOString()})`;
+        document.querySelector('#response p').textContent = message.data;
+      };
+    }
+  </script>
+
+  <body>
+    <h2>Native WebSocket in browser</h2>
+    <input type="text" id="name" size="20">
+    <button onclick="send()">Send Hello</button>
+    <div id="response">
+      <h5>Response from Server:</h5>
+      <p></p>
+    </div>
+  </body>
+</html>

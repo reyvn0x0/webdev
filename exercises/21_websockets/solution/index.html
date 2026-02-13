@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <script>
+    const socket = new WebSocket('ws://localhost:3000');
+
+    socket.onmessage = (message) => {
+      document.getElementById('localTime').innerHTML = new Date().toISOString();
+      document.getElementById('serverTime').innerHTML = message.data;
+    };
+  </script>
+
+  <body>
+    <h2>Lokale Zeit:</h2>
+    <span id="localTime"></span>
+
+    <h2>Server Zeit:</h2>
+    <span id="serverTime"></span>
+  </body>
+</html>

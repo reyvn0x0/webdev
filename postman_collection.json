@@ -1,0 +1,1240 @@
+{
+	"info": {
+		"_postman_id": "3878aa38-29fc-4dc9-9096-d73c2eb82788",
+		"name": "Web-Dev-Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "02_Beispiele - 01_RESTendpoints",
+			"item": [
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Kiwi\",\n    \"color\": \"green\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits/:id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/fruits/1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits/:id",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Fauler Apfel\",\n    \"color\": \"braun\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/fruits/1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits/:id",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Apfel\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/fruits/1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits/:id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/fruits/1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02_Beispiele - 02_URLclassicEndpoints",
+			"item": [
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/create-fruit",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Mango",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "green",
+									"type": "text"
+								}
+							],
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/create-fruit",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"create-fruit"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "02_Beispiele - 03_JSON_input_endpoints",
+			"item": [
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Mango\",\n    \"color\": \"green\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "02_Beispiele - 05_AnwendungRegExpPath",
+			"item": [
+				{
+					"name": "/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "04_Beispiele - 01_FoodDb",
+			"item": [
+				{
+					"name": "/example-create-collection-fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-create-collection-fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-create-collection-fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-drop-db-food",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-drop-db-food",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-drop-db-food"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-create/fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Apfel\",\n    \"color\": \"rot\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-create/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-create",
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-find-one/fruits/:name",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-find-one/fruits/Apfel",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-find-one",
+								"fruits",
+								"Apfel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-insert-many/fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fruits\": [\n        {\n            \"name\": \"Apfel\",\n            \"color\": \"gelb,rot\"\n        },\n        {\n            \"name\": \"Birne\",\n            \"color\": \"gelb,grün\"\n        },\n        {\n            \"name\": \"Kiwi\",\n            \"color\": \"grün\"\n        },\n        {\n            \"name\": \"Banane\",\n            \"color\": \"gelb\"\n        },\n        {\n            \"name\": \"Pfirsich\",\n            \"color\": \"gelb,rot\"\n        },\n        {\n            \"name\": \"Aprikose\",\n            \"color\": \"orange,rot\"\n        },\n        {\n            \"name\": \"Mango\",\n            \"color\": \"gelb,orange\"\n        },\n        {\n            \"name\": \"Wassermelone\",\n            \"color\": \"rot\"\n        },\n        {\n            \"name\": \"Honigmelone\",\n            \"color\": \"gelb,grün\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-insert-many/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-insert-many",
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-list/fruits",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-list/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-list",
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-delete/fruits/:name",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-delete/fruits/Apfel",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-delete",
+								"fruits",
+								"Apfel"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04_Beispiele - 02_RestaurantDb",
+			"item": [
+				{
+					"name": "/collections",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/collections",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"collections"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-find-one/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-find-one/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-find-one",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-find-by-name/restaurants/:name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-find-by-name/restaurants/Chance",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-find-by-name",
+								"restaurants",
+								"Chance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-list/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-list/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-list",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-zip/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-zip/restaurants?cuisine=Asian&zip=11209",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-zip",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								},
+								{
+									"key": "zip",
+									"value": "11209"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-zip-range/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-zip-range/restaurants?cuisine=Asian&zipMin=11209&zipMax=11220",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-zip-range",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								},
+								{
+									"key": "zipMin",
+									"value": "11209"
+								},
+								{
+									"key": "zipMax",
+									"value": "11220"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-zip-or-cuisine/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-zip-or-cuisine/restaurants?cuisine=Asian&zip=11209",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-zip-or-cuisine",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								},
+								{
+									"key": "zip",
+									"value": "11209"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-fields/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-fields/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-fields",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-sort/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-sort/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-sort",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-avg-score/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-avg-score/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-avg-score",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-group/restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-group/restaurants?borough=Brooklyn&cuisine=Asian",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-group",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "borough",
+									"value": "Brooklyn"
+								},
+								{
+									"key": "cuisine",
+									"value": "Asian"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-update-cuisine/restaurants/:name",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cuisine\": \"Asian\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-update-cuisine/restaurants/Chance",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-update-cuisine",
+								"restaurants",
+								"Chance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-update-name/restaurants/:name",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Chance\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-update-name/restaurants/Chance",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-update-name",
+								"restaurants",
+								"Chance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-push-grade-score/restaurants/:name",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"grade\": \"A\",\n    \"score\": \"9\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-push-grade-score/restaurants/Chance",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-push-grade-score",
+								"restaurants",
+								"Chance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-pop-grade-score/restaurants/:name",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"grade\": \"A\",\n    \"score\": \"9\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-pop-grade-score/restaurants/Chance",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-pop-grade-score",
+								"restaurants",
+								"Chance"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04_Beispiele - 03_FoodDbMongoose",
+			"item": [
+				{
+					"name": "/initialize-db",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/initialize-db",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"initialize-db"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-list/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-list/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-list",
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-image/fruits/:name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-image/fruits/Apfel",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-image",
+								"fruits",
+								"Apfel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-find-one/fruits/:name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-find-one/fruits/Apfel",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-find-one",
+								"fruits",
+								"Apfel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-color/fruits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-color/fruits?color=rot",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-color",
+								"fruits"
+							],
+							"query": [
+								{
+									"key": "color",
+									"value": "rot"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-create/fruits",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Apfel\",\n    \"color\": \"rot\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-create/fruits",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-create",
+								"fruits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-delete-many/fruits/:name",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/example-delete-many/fruits/Apfel",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-delete-many",
+								"fruits",
+								"Apfel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/example-group-by-color/fruits/:color",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/example-group-by-color/fruits/rot",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"example-group-by-color",
+								"fruits",
+								"rot"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04_Beispiele - 06_MongoosePopulate ",
+			"item": [
+				{
+					"name": "/reset",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/reset",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"reset"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/products",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/products?populated=true",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/products?populated=true",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"products"
+							],
+							"query": [
+								{
+									"key": "populated",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/categories",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "/categories?populated=true",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/categories?populated=true",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"categories"
+							],
+							"query": [
+								{
+									"key": "populated",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": ""
+		}
+	]
+}

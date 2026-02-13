@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Image</title>
+    <link rel="stylesheet" href="https://unpkg.com/marx-css/css/marx.min.css" />
+    <style>
+      body {
+        margin-left: 20px;
+        background-color: rgb(240, 240, 240);
+      }
+    </style>
+  </head>
+
+  <body>
+        <h3>Fruit found:</h3>
+        <div>
+          <% 
+          if (fruit.img.data != undefined) { 
+              let contentType = fruit.img.contentType
+              let data = fruit.img.data.toString('base64')
+          %>
+
+          <img src="data:<%=contentType%>;base64,<%=data%>" />
+          
+          <% 
+          } 
+          %>
+          <div>
+            <h5><%= fruit.name %></h5>
+            <p><%= fruit.color %></p>
+          </div>
+        </div>
+  </body>
+</html>

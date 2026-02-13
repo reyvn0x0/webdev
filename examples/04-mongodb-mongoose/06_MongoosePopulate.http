@@ -1,0 +1,21 @@
+@host = http://localhost:3000
+
+###
+
+POST {{host}}/reset HTTP/1.1
+
+###
+
+GET {{host}}/products HTTP/1.1
+
+###
+
+GET {{host}}/products?populated=true HTTP/1.1
+
+###
+
+GET {{host}}/categories HTTP/1.1
+
+###
+
+GET {{host}}/categories?populated=true HTTP/1.1

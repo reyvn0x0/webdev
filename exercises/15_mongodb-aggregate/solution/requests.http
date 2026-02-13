@@ -1,0 +1,15 @@
+@host = http://localhost:3000
+
+###
+
+GET {{host}}/restaurants
+Content-Type: application/json
+
+{
+    "cuisine": "Bakery",
+    "zipcode": "10462"
+}
+
+###
+
+GET {{host}}/areas?cuisine=Chinese

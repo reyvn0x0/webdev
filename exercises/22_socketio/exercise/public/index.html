@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="/public/styles.css" />
+  <script src="/socket.io/socket.io.js"></script>
+
+  <body>
+    <div class="wrapper">
+      <div class="rooms">
+        <h2>Räume</h2>
+        <div id="rooms"></div>
+      </div>
+      <div class="chat">
+        <div class="chat-bg"></div>
+        <div class="chat-fg">
+          <h2>Chat</h2>
+          <div class="chat-messages-inner">
+            <div class="chat-messages"></div>
+          </div>
+          <div class="chat-input">
+            <input
+              id="input"
+              type="text"
+              placeholder="Schreib eine Nachricht"
+              onkeydown="keypress(event)"
+            />
+            <button onclick="send()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 0 24 24"
+                width="24px"
+              >
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    let CURRENT_ROOM = null;
+
+    // TODO Create SocketIO connection
+    const socket = null;
+
+    async function send() {
+      const input = document.getElementById('input');
+      const text = input.value;
+      input.value = '';
+
+      // TODO socketio emit message
+    }
+
+    async function keypress(event) {
+      if (event.keyCode == 13) {
+        await send();
+      }
+    }
+
+    async function joinRoom(room) {
+      document.querySelectorAll('.room').forEach((e) => {
+        if (e.getAttribute('data') === room) {
+          e.classList.add('current');
+        } else {
+          e.classList.remove('current');
+        }
+      });
+
+      // TODO socketio join room
+
+      const res = await fetch(`/rooms/${room}/messages`);
+      const messages = await res.json();
+
+      document.querySelector('.chat-messages').innerHTML = messages
+        .map((o) => getMessageHtml(o))
+        .join('');
+    }
+
+    function getMessageHtml(message) {
+      if (message.id === socket.id) {
+        return `<div class="message right">
+            <div class="message-text">${message.text}</div>  
+          </div>`;
+      } else {
+        return `<div class="message">
+            <div class="message-sender">${message.id}</div>  
+            <div class="message-text">${message.text}</div>  
+          </div>`;
+      }
+    }
+
+    async function init() {
+      socket.on('connect', () => {
+        console.log('Connected to remote socket ... ' + 'id: ' + socket.id);
+      });
+
+      socket.on('message', (data) => {
+        console.log('message', data);
+        document.querySelector('.chat-messages').innerHTML +=
+          getMessageHtml(data);
+      });
+
+      const res = await fetch('/rooms');
+      const rooms = await res.json();
+
+      document.getElementById('rooms').innerHTML = rooms
+        .map(
+          (room) =>
+            `<div class="room" data="${room}" onclick="joinRoom('${room}')">${room}</div>`
+        )
+        .join('');
+
+      await joinRoom(rooms[0]);
+    }
+
+    init();
+  </script>
+</html>
